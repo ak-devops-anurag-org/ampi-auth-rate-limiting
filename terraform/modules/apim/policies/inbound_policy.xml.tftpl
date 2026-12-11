@@ -1,0 +1,32 @@
+<policies>
+  <inbound>
+    <base />
+    <validate-jwt header-name="Authorization" failed-validation-httpcode="401" failed-validation-error-message="Unauthorized. Access token is missing or invalid." require-expiration-time="true" require-scheme="Bearer" require-signed-tokens="true">
+      <issuer-signing-keys>
+        <key>${jwt_signing_key_base64}</key>
+      </issuer-signing-keys>
+%{if jwt_audience != "" ~}
+      <audiences>
+        <audience>${jwt_audience}</audience>
+      </audiences>
+%{endif ~}
+      <issuers>
+        <issuer>${jwt_issuer}</issuer>
+      </issuers>
+    </validate-jwt>
+%{if use_rate_limit_by_key ~}
+    <rate-limit-by-key calls="${rate_limit_calls}" renewal-period="${rate_limit_renewal_period}" counter-key="@(context.Request.IpAddress)" remaining-calls-header-name="X-RateLimit-Remaining" retry-after-header-name="Retry-After" />
+%{else ~}
+    <rate-limit calls="${rate_limit_calls}" renewal-period="${rate_limit_renewal_period}" remaining-calls-header-name="X-RateLimit-Remaining" retry-after-header-name="Retry-After" />
+%{endif ~}
+  </inbound>
+  <backend>
+    <base />
+  </backend>
+  <outbound>
+    <base />
+  </outbound>
+  <on-error>
+    <base />
+  </on-error>
+</policies>

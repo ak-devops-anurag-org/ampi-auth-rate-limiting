@@ -1,0 +1,37 @@
+# Copy to terraform.tfvars and replace placeholder values before running plan/apply.
+# Never commit terraform.tfvars containing secrets.
+
+# subscription_id = "00000000-0000-0000-0000-000000000000"
+
+project     = "apim-poc"
+environment = "dev"
+owner       = "platform-team"
+location    = "Central India"
+
+# Must be globally unique across Azure; change suffix if taken.
+# Cost-optimized APIM SKU (Consumption_0 uses <rate-limit>; use BasicV2_1 or Developer_1 for <rate-limit-by-key>)
+apim_sku_name        = "Consumption_0"
+apim_name            = "apim-poc-dev-apim-001"
+apim_publisher_name  = "APIM Rate Limiting PoC"
+apim_publisher_email = "platform@example.com"
+
+# Cost-optimized burstable VM (Standard_B2ts_v2 or Standard_B1s)
+vm_size        = "Standard_B2ts_v2"
+admin_username = "azureuser"
+
+# Paste your local public key (e.g. cat ~/.ssh/id_ed25519.pub)
+admin_ssh_public_key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIReplaceWithYourActualPublicKeyComment user@host"
+
+# Restrict SSH to your public IP (/32) for better security: e.g. "203.0.113.10/32"
+allowed_ssh_cidr = "0.0.0.0/0"
+allowed_api_cidr = "0.0.0.0/0"
+api_port         = 3000
+
+# Base64-encoded 256-bit (32-byte) HS256 secret (generate via: openssl rand -base64 32)
+jwt_signing_key_base64 = "cmVwbGFjZS13aXRoLW9wZW5zc2wtcmFuZC1iYXNlNjQtMzI="
+jwt_issuer             = "https://apim-poc.local"
+jwt_audience           = "apim-poc-api"
+
+# Rate limiting: 5 calls per 10 seconds per client IP
+rate_limit_calls          = 5
+rate_limit_renewal_period = 10
