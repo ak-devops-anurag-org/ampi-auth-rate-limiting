@@ -9,6 +9,10 @@ crash.*.log
 # Note: .terraform.lock.hcl is intentionally NOT ignored - commit it for
 # reproducible provider versions across machines/CI.
 
+# Node.js
+**/node_modules/
+npm-debug.log*
+
 # Python
 __pycache__/
 *.pyc
@@ -24,13 +28,7 @@ venv/
 # --- AI Agents & Model Context Protocol (MCP) ---
 .agents/
 
-# claude generated files
-scripts
-docs
-
-# tmp
+# Local notes & scratch
+docs/
 /Prompts
 /tmp
-#
-
-

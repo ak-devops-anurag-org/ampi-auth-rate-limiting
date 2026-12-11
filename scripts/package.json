@@ -1,0 +1,15 @@
+{
+  "name": "apim-poc-scripts",
+  "version": "1.0.0",
+  "description": "Local helper scripts for minting HS256 JWTs for Azure APIM PoC testing",
+  "private": true,
+  "scripts": {
+    "generate-jwt": "node generate-jwt.js"
+  },
+  "dependencies": {
+    "jsonwebtoken": "^9.0.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
